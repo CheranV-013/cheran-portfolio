@@ -39,8 +39,6 @@ html,body{max-width:100%;overflow-x:hidden}.certificate-card{cursor:pointer}.cer
 
 /* Compact quick-launch surface; the expanded assistant keeps its existing panel. */
 .ask-launcher{display:flex;align-items:center;gap:8px;width:min(332px,calc(100vw - 32px));height:52px;padding:6px 7px 6px 8px;border-radius:999px;background:rgba(10,8,18,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);}
-.ask-launcher-avatar{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid rgba(229,168,60,.7);border-radius:50%;background:radial-gradient(circle at 35% 25%,#6e67ff,#292478 72%);color:#fff;cursor:pointer;box-shadow:0 0 18px rgba(75,67,233,.4);transition:.25s}
-.ask-launcher-avatar:hover,.ask-launcher-avatar:focus-visible{transform:scale(1.06);box-shadow:0 0 24px rgba(75,67,233,.72);outline:none}
 .ask-launcher:focus-within{border-color:#6d65ff;box-shadow:0 0 0 6px rgba(75,67,233,.09),0 0 38px rgba(75,67,233,.54)}
 @media(max-width:760px){
   .hero-content{padding-top:19vh;padding-bottom:110px}
@@ -50,29 +48,14 @@ html,body{max-width:100%;overflow-x:hidden}.certificate-card{cursor:pointer}.cer
 }
 @media(max-width:360px){.ask-launcher{width:calc(100vw - 20px);right:10px}}
 
-/* Minimal companion widget: AI mark plus the supplied character only. */
-.ask-launcher{width:auto;height:78px;right:24px;bottom:24px;display:flex;align-items:center;gap:5px;padding:0;border:0;border-radius:0;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;animation:none}
-.ask-launcher-avatar,.ask-launcher-character{display:grid;place-items:center;border:1px solid rgba(75,67,233,.78);cursor:pointer;transition:transform .28s ease,box-shadow .28s ease,filter .28s ease;outline:0}
+/* Final single-image launcher. The supplied transparent composite is the complete widget. */
 .ask-typing[hidden]{display:none!important}
-.ask-launcher-avatar{flex:0 0 50px;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#6e67ff,#292478 72%);color:#fff;box-shadow:0 0 0 5px rgba(75,67,233,.08),0 0 28px rgba(75,67,233,.48);z-index:2}
-.ask-launcher-character{flex:0 0 46px;width:46px;height:76px;overflow:hidden;border-color:rgba(229,168,60,.42);border-radius:22px 22px 18px 18px;background:#040205;box-shadow:0 0 18px rgba(75,67,233,.28);padding:0}
-.ask-launcher-character img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top;pointer-events:none}
-.ask-launcher-avatar:hover,.ask-launcher-avatar:focus-visible,.ask-launcher-character:hover,.ask-launcher-character:focus-visible{outline:2px solid rgba(229,168,60,.72);outline-offset:3px}
-.ask-launcher.active .ask-launcher-avatar{box-shadow:0 0 0 7px rgba(75,67,233,.1),0 0 40px rgba(75,67,233,.7)}
-@media (hover:hover){.ask-launcher-avatar:hover~.ask-launcher-character{transform:scale(1.16) translateY(-5px);filter:brightness(1.08);box-shadow:0 0 26px rgba(229,168,60,.32),0 0 38px rgba(75,67,233,.36)}.ask-launcher:hover .ask-launcher-avatar{transform:translateY(-2px) scale(1.04)}}
-@media(max-width:760px){.ask-launcher{right:12px;bottom:calc(12px + env(safe-area-inset-bottom));height:68px;gap:4px}.ask-launcher-avatar{flex-basis:44px;width:44px;height:44px}.ask-launcher-character{flex-basis:40px;width:40px;height:64px}.ask-launcher-avatar:hover~.ask-launcher-character{transform:none;filter:none}}
-@media(max-width:360px){.ask-launcher{right:9px;bottom:calc(9px + env(safe-area-inset-bottom))}.ask-launcher-avatar{flex-basis:40px;width:40px;height:40px}.ask-launcher-character{flex-basis:36px;width:36px;height:58px}}
-
-/* Single launcher composition: the landing character sits over its violet AI platform. */
-.ask-launcher{position:fixed;right:24px;bottom:24px;width:112px;height:108px;display:block;padding:0;border:0;border-radius:0;background:transparent;color:#fff;cursor:pointer;overflow:visible;box-shadow:none;animation:none;transition:transform .28s ease;z-index:2}
-.ask-launcher:focus-visible{outline:2px solid rgba(229,168,60,.82);outline-offset:5px;border-radius:20px}
-.ask-launcher-platform{position:absolute;left:13px;bottom:2px;width:76px;height:76px;display:grid;place-items:center;border:1px solid rgba(75,67,233,.88);border-radius:50%;background:radial-gradient(circle at 35% 25%,#6e67ff,#292478 72%);box-shadow:0 0 0 6px rgba(75,67,233,.08),0 0 30px rgba(75,67,233,.62),inset 0 -8px 18px rgba(4,2,5,.3);z-index:1}
-.ask-launcher-icon{position:relative;z-index:2;font-size:28px;line-height:1;text-shadow:0 0 14px rgba(255,255,255,.4)}
-.ask-launcher-ring{position:absolute;left:12px;bottom:9px;width:30px;height:13px;border:1px solid rgba(229,168,60,.75);border-radius:50%;opacity:.42;transform:rotate(-16deg);box-shadow:0 0 12px rgba(229,168,60,.4)}
-.ask-launcher-character{position:absolute;left:18px;bottom:18px;width:92px;height:116px;display:block;border:0;border-radius:0;background:#040205;object-fit:contain;object-position:center bottom;pointer-events:none;z-index:3;filter:contrast(1.02) saturate(.98);transition:transform .3s cubic-bezier(.2,.8,.2,1),filter .3s ease}
-.ask-launcher:hover,.ask-launcher.active{transform:translateY(-3px)}
-.ask-launcher:hover .ask-launcher-character{transform:translateY(4px) scale(1.08);filter:brightness(1.06) contrast(1.03) saturate(1.02)}
-.ask-launcher:hover .ask-launcher-ring{animation:askLandingRing .8s ease-out both}
-@keyframes askLandingRing{0%{opacity:.72;transform:rotate(-16deg) scale(.75)}70%{opacity:.28;transform:rotate(-16deg) scale(1.35)}100%{opacity:.12;transform:rotate(-16deg) scale(1.55)}}
-@media(max-width:760px){.ask-launcher{right:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:88px;height:86px}.ask-launcher-platform{left:9px;bottom:1px;width:60px;height:60px}.ask-launcher-icon{font-size:22px}.ask-launcher-character{left:14px;bottom:14px;width:74px;height:92px}.ask-launcher-ring{left:9px;bottom:7px;width:24px;height:10px}.ask-launcher:hover,.ask-launcher.active{transform:none}.ask-launcher:hover .ask-launcher-character{transform:none;filter:contrast(1.02) saturate(.98)}}
-@media(max-width:360px){.ask-launcher{right:9px;bottom:calc(9px + env(safe-area-inset-bottom));width:76px;height:74px}.ask-launcher-platform{left:8px;width:52px;height:52px}.ask-launcher-character{left:12px;bottom:12px;width:64px;height:80px}.ask-launcher-icon{font-size:19px}}
+.ask-launcher{right:24px;bottom:24px;width:76px;height:76px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:transparent;overflow:visible;box-shadow:none;animation:askGentleFloat 3.6s ease-in-out infinite;transition:filter .25s ease,transform .25s ease}
+.ask-launcher-image{display:block;width:100%;height:100%;object-fit:contain;object-position:center;pointer-events:none;filter:drop-shadow(0 0 7px rgba(75,67,233,.65)) drop-shadow(0 8px 12px rgba(0,0,0,.45))}
+.ask-launcher:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.ask-launcher.active{filter:brightness(1.06) drop-shadow(0 0 10px rgba(75,67,233,.5))}
+.ask-launcher:focus-visible{outline:2px solid #E5A83C;outline-offset:5px}
+@keyframes askGentleFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media(max-width:760px){.ask-launcher{right:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:64px;height:64px}.ask-launcher:hover{transform:none}}
+@media(max-width:360px){.ask-launcher{right:9px;bottom:calc(9px + env(safe-area-inset-bottom));width:58px;height:58px}}
+@media(prefers-reduced-motion:reduce){.ask-launcher{animation:none;transition:none}.ask-launcher:hover{transform:none}}
