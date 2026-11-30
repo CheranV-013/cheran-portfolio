@@ -1,7 +1,7 @@
 (() => {
   const root = document.createElement('div');
   root.className = 'ask-cheran-root';
-  root.innerHTML = `<div class="ask-launcher" role="group" aria-label="Ask Cheran assistant"><button class="ask-launcher-avatar" type="button" aria-label="Open Ask Cheran assistant"><span class="ask-launcher-icon">✦</span></button><button class="ask-launcher-character" type="button" aria-label="Open Ask Cheran assistant"><img src="assets/ask-cheran-character.png" alt="Ask Cheran assistant character"></button></div>
+  root.innerHTML = `<button class="ask-launcher" type="button" aria-label="Open Ask Cheran assistant"><span class="ask-launcher-platform"><span class="ask-launcher-icon">✦</span><span class="ask-launcher-ring"></span></span><img class="ask-launcher-character" src="assets/ask-cheran-landing.jpg" alt="Ask Cheran assistant landing character"></button>
     <section class="ask-panel" aria-label="Ask Cheran AI assistant" aria-hidden="true">
       <header class="ask-header"><div class="ask-header-identity"><span class="ask-avatar">✦</span><div><strong>ASK CHERAN</strong><small><i></i> AI-powered portfolio assistant</small></div></div><div class="ask-header-actions"><button type="button" data-ask-minimize aria-label="Minimize chat">−</button><button type="button" data-ask-close aria-label="Close chat">×</button></div></header>
       <div class="ask-body"><div class="ask-welcome"><p class="ask-eyebrow">AI / PORTFOLIO GUIDE</p><h2>Hey! I'm Cheran's AI assistant.</h2><p>Curious about my projects, technical skills, experience, or achievements? Ask me anything.</p><div class="ask-chips">${['Tell me about Cheran','What are his technical skills?','Explain his SIH project','What projects has he built?','What are his achievements?','How can I contact him?'].map(q => `<button type="button" data-ask-question="${q}">${q}</button>`).join('')}</div></div><div class="ask-messages" aria-live="polite"></div><div class="ask-typing" hidden><span></span><span></span><span></span><em>Thinking</em></div></div>
@@ -9,8 +9,6 @@
     </section>`;
   document.body.append(root);
   const launcher = root.querySelector('.ask-launcher');
-  const launcherAvatar = root.querySelector('.ask-launcher-avatar');
-  const launcherCharacter = root.querySelector('.ask-launcher-character');
   const panel = root.querySelector('.ask-panel');
   const body = root.querySelector('.ask-body');
   const welcome = root.querySelector('.ask-welcome');
@@ -50,8 +48,7 @@
     } catch (error) { history.pop(); setStatus('error'); showError(error.message); }
     finally { busy = false; setStatus('idle'); send.disabled = false; input.focus(); scrollToEnd(); }
   };
-  launcherAvatar.addEventListener('click', () => setOpen(!panel.classList.contains('open')));
-  launcherCharacter.addEventListener('click', () => setOpen(!panel.classList.contains('open')));
+  launcher.addEventListener('click', () => setOpen(!panel.classList.contains('open')));
   root.querySelector('[data-ask-close]').addEventListener('click', () => setOpen(false));
   root.querySelector('[data-ask-minimize]').addEventListener('click', () => setOpen(false));
   root.querySelectorAll('[data-ask-question]').forEach(button => button.addEventListener('click', () => ask(button.dataset.askQuestion)));
