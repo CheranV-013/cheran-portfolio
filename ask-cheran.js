@@ -1,7 +1,7 @@
 (() => {
   const root = document.createElement('div');
   root.className = 'ask-cheran-root';
-  root.innerHTML = `<button class="ask-launcher" type="button" aria-label="Open Ask Cheran assistant"><span class="ask-launcher-icon">✦</span><span class="ask-launcher-label">Ask Cheran</span></button>
+  root.innerHTML = `<div class="ask-launcher" role="group" aria-label="Ask Cheran quick message"><button class="ask-launcher-avatar" type="button" aria-label="Open Ask Cheran assistant"><span class="ask-launcher-icon">✦</span></button><input class="ask-launcher-input" type="text" maxlength="4000" placeholder="Ask me anything about Cheran..." aria-label="Quick question for Ask Cheran"><button class="ask-launcher-send" type="button" aria-label="Send quick question">↑</button></div>
     <section class="ask-panel" aria-label="Ask Cheran AI assistant" aria-hidden="true">
       <header class="ask-header"><div class="ask-header-identity"><span class="ask-avatar">✦</span><div><strong>ASK CHERAN</strong><small><i></i> AI-powered portfolio assistant</small></div></div><div class="ask-header-actions"><button type="button" data-ask-minimize aria-label="Minimize chat">−</button><button type="button" data-ask-close aria-label="Close chat">×</button></div></header>
       <div class="ask-body"><div class="ask-welcome"><p class="ask-eyebrow">AI / PORTFOLIO GUIDE</p><h2>Hey! I'm Cheran's AI assistant.</h2><p>Curious about my projects, technical skills, experience, or achievements? Ask me anything.</p><div class="ask-chips">${['Tell me about Cheran','What are his technical skills?','Explain his SIH project','What projects has he built?','What are his achievements?','How can I contact him?'].map(q => `<button type="button" data-ask-question="${q}">${q}</button>`).join('')}</div></div><div class="ask-messages" aria-live="polite"></div><div class="ask-typing" hidden><span></span><span></span><span></span><em>Thinking</em></div></div>
@@ -9,6 +9,9 @@
     </section>`;
   document.body.append(root);
   const launcher = root.querySelector('.ask-launcher');
+  const launcherAvatar = root.querySelector('.ask-launcher-avatar');
+  const launcherInput = root.querySelector('.ask-launcher-input');
+  const launcherSend = root.querySelector('.ask-launcher-send');
   const panel = root.querySelector('.ask-panel');
   const body = root.querySelector('.ask-body');
   const welcome = root.querySelector('.ask-welcome');
@@ -46,7 +49,10 @@
     } catch (error) { history.pop(); showError(error.message); }
     finally { busy = false; typing.hidden = true; send.disabled = false; input.focus(); scrollToEnd(); }
   };
-  launcher.addEventListener('click', () => setOpen(!panel.classList.contains('open')));
+  const submitLauncherQuestion = () => { const question = launcherInput.value; if (!question.trim() || busy) return; launcherInput.value = ''; setOpen(true); ask(question); };
+  launcherAvatar.addEventListener('click', () => setOpen(!panel.classList.contains('open')));
+  launcherSend.addEventListener('click', submitLauncherQuestion);
+  launcherInput.addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); submitLauncherQuestion(); } });
   root.querySelector('[data-ask-close]').addEventListener('click', () => setOpen(false));
   root.querySelector('[data-ask-minimize]').addEventListener('click', () => setOpen(false));
   root.querySelectorAll('[data-ask-question]').forEach(button => button.addEventListener('click', () => ask(button.dataset.askQuestion)));
