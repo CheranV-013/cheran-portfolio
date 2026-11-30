@@ -70,3 +70,6 @@ html,body{max-width:100%;overflow-x:hidden}.certificate-card{cursor:pointer}.cer
   .ask-header,.ask-footer{flex:0 0 auto}
   .ask-body{min-height:0;overflow-y:auto;overscroll-behavior:contain}
 }
+
+/* First-page hero refinement: quieter CGPA scale with a dedicated batch marker. */
+.hero-cgpa{flex-wrap:wrap}.hero-cgpa strong{font-size:clamp(28px,3.2vw,42px)}
