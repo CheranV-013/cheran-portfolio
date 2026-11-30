@@ -2,6 +2,7 @@ const API_URL = 'https://api.inceptionlabs.ai/v1/chat/completions';
 const MODEL = 'mercury-2.5';
 const MAX_MESSAGES = 20;
 const MAX_MESSAGE_CHARS = 4000;
+const { applyCors, handleOptions } = require('./_cors');
 
 const portfolioKnowledge = `
 You are Ask Cheran, the private portfolio assistant for Cheran V. Answer in first person as Cheran when discussing his background, but do not claim to be a human or invent information.
@@ -36,6 +37,8 @@ Rules: Use only the verified information above and the conversation. If a detail
 `;
 
 async function handler(req, res) {
+  if (handleOptions(req, res)) return;
+  applyCors(req, res);
   if (req.method !== 'POST') {
     res.status(405).json({ error: 'Method not allowed.' });
     return;
@@ -69,7 +72,8 @@ async function handler(req, res) {
     });
     const payload = await response.json().catch(() => ({}));
     if (!response.ok) {
-      res.status(502).json({ error: payload?.error?.message || 'The AI provider returned an error.' });
+      const providerMessage = payload?.error?.message || payload?.message;
+      res.status(502).json({ error: providerMessage ? `Inception API error: ${providerMessage}` : `Inception API returned HTTP ${response.status}.` });
       return;
     }
     const answer = payload?.choices?.[0]?.message?.content || payload?.choices?.[0]?.text;

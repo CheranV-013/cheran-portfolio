@@ -19,6 +19,8 @@
   const errorEl = root.querySelector('.ask-error');
   let history = [];
   let busy = false;
+  const apiBaseUrl = (window.VITE_API_BASE_URL || window.ASK_CHERAN_API_BASE_URL || window.location.origin).replace(/\/$/, '');
+  const apiEndpoint = `${apiBaseUrl}/api/chat`;
 
   const escapeHtml = value => value.replace(/[&<>'"]/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[char]));
   const renderMarkdown = value => escapeHtml(value).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noreferrer">$1 ↗</a>').replace(/^[-•] (.+)$/gm, '<li>$1</li>').replace(/(<li>.*<\/li>)/gs, '<ul>$1</ul>').replace(/\n/g, '<br>');
@@ -31,9 +33,14 @@
     if (!content || busy) return;
     busy = true; showError(''); welcome.hidden = true; addMessage('user', content); history.push({ role:'user', content }); input.value = ''; input.style.height = 'auto'; typing.hidden = false; send.disabled = true; scrollToEnd();
     try {
-      const response = await fetch('/api/chat', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ messages: history }) });
+      let response;
+      try {
+        response = await fetch(apiEndpoint, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ messages: history }) });
+      } catch (networkError) {
+        throw new Error(`Ask Cheran backend is unreachable at ${apiEndpoint}. Deploy api/chat.js or configure ASK_CHERAN_API_BASE_URL.`);
+      }
       const payload = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(payload.error || 'The assistant is temporarily unavailable.');
+      if (!response.ok) throw new Error(payload.error || `Ask Cheran backend returned HTTP ${response.status}. Check /api/health and deployment environment variables.`);
       const answer = payload.message || 'I do not have a verified answer for that yet.';
       history.push({ role:'assistant', content: answer }); addMessage('assistant', answer);
     } catch (error) { history.pop(); showError(error.message); }
